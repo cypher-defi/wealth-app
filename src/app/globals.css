@@ -1,26 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 
+/* Include Tremor classes so Tailwind v4 generates fill/stroke/bg utilities it uses */
+@source "../node_modules/@tremor/react";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0f1a;
+  --surface: #131825;
+  --surface-2: #1a2035;
+  --surface-3: #1e2642;
+  --border: rgba(255, 255, 255, 0.06);
+  --text-primary: #f0f2f5;
+  --text-secondary: rgba(255, 255, 255, 0.5);
+  --accent-1: #3b82f6;
+  --accent-2: #a78bfa;
+  --accent-3: #34d399;
+  --accent-yellow: #fbbf24;
+  --accent-red: #f87171;
+  --accent-cyan: #22d3ee;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-3xl: 1.5rem;
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border-subtle: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent-1);
+  --color-accent-purple: var(--accent-2);
+  --color-accent-green: var(--accent-3);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-red: var(--accent-red);
+  --color-accent-cyan: var(--accent-cyan);
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+/* ─── Tremor chart overrides for dark theme ─── */
+:root {
+  /* Tremor content tokens */
+  --tremor-content: rgba(255, 255, 255, 0.5);
+  --tremor-content-emphasis: rgba(255, 255, 255, 0.85);
+  --tremor-content-subtle: rgba(255, 255, 255, 0.35);
+  --tremor-content-strong: rgba(255, 255, 255, 0.9);
+  --tremor-content-inverted: #0b0f1a;
+
+  /* Tremor background tokens */
+  --tremor-background-default: #131825;
+  --tremor-background-muted: #1a2035;
+  --tremor-background-subtle: rgba(255, 255, 255, 0.05);
+  --tremor-background-emphasis: rgba(255, 255, 255, 0.12);
+
+  /* Tremor border tokens */
+  --tremor-border-default: rgba(255, 255, 255, 0.08);
+
+  /* Tremor ring token */
+  --tremor-ring: rgba(59, 130, 246, 0.4);
+
+  /* Tremor brand/default color */
+  --tremor-brand: #3b82f6;
+  --tremor-brand-muted: rgba(59, 130, 246, 0.3);
+  --tremor-brand-emphasis: #60a5fa;
+  --tremor-brand-inverted: #ffffff;
+}
+
+/* Tooltip styling — dark card with white text */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #1a2035 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+  padding: 10px 14px !important;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip .recharts-tooltip-label {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  margin-bottom: 4px !important;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip .recharts-tooltip-item {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip .recharts-tooltip-item-name {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip .recharts-tooltip-item-value {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Tremor custom tooltip overrides */
+[class*="tremor-Tooltip"],
+div[role="tooltip"] {
+  background-color: #1a2035 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+}
+
+/* Axis and grid styling */
+.recharts-cartesian-axis-tick-value {
+  fill: rgba(255, 255, 255, 0.4) !important;
+  font-size: 11px !important;
+}
+.recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Tremor legend text */
+[data-tremor-id="tremor-Legend"],
+.tremor-Legend-root,
+.tremor-Legend-legendItem {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Tremor DonutChart label */
+.tremor-DonutChart-label {
+  fill: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Select/option dark theme for modals */
+select option {
+  background-color: #1a2035;
+  color: #f0f2f5;
+}
+
+@keyframes grow-bar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-bar {
+  transform-origin: bottom;
+  animation: grow-bar 0.8s ease-out forwards;
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-line {
+  stroke-dasharray: 1000;
+  animation: draw-line 2s ease-out forwards;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
 }
