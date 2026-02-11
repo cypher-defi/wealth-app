@@ -68,7 +68,9 @@ export function AddAssetModal({ onClose, initialAiText = "" }: AddAssetModalProp
         body: JSON.stringify({ action: "parse-asset", description: aiText.trim() }),
       });
       const data = await res.json();
-      if (data.asset) {
+      if (data.error) {
+        setAiError(data.error);
+      } else if (data.asset) {
         const a = data.asset;
         if (a.name) setName(a.name);
         if (a.type && ASSET_TYPES.some((t) => t.value === a.type)) setType(a.type);
@@ -80,8 +82,8 @@ export function AddAssetModal({ onClose, initialAiText = "" }: AddAssetModalProp
       } else {
         setAiError("Could not parse the description. Please try rephrasing or use the manual form.");
       }
-    } catch {
-      setAiError("AI parsing failed. Please try again or use the manual form.");
+    } catch (err) {
+      setAiError(err instanceof Error ? err.message : "AI parsing failed. Please try again or use the manual form.");
     } finally {
       setAiLoading(false);
     }
