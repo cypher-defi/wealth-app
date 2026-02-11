@@ -5,7 +5,17 @@ import { motion } from "framer-motion";
 import { AppShell } from "@/components/layout/AppShell";
 import { Icon, formatCurrency } from "@/icons";
 import { useWealthStore, useTotals, useAllocation, netWorthHistory } from "@/lib/store";
-import { AreaChart, DonutChart } from "@tremor/react";
+import {
+  AreaChart as ReAreaChart,
+  Area,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import { ChartTooltip } from "@/components/charts/ChartTooltip";
 
 type ReportType = "summary" | "detailed" | "tax";
 
@@ -104,29 +114,71 @@ export default function ReportsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-surface rounded-3xl p-6 shadow-sm border border-white/6">
             <h3 className="font-bold text-text-primary mb-4">Net Worth Trend</h3>
-            <AreaChart
-              data={netWorthHistory}
-              index="month"
-              categories={["value"]}
-              colors={["blue"]}
-              showLegend={false}
-              showAnimation={true}
-              className="h-48"
-              valueFormatter={(v) => `$${(v / 1_000_000).toFixed(2)}M`}
-            />
+            <ResponsiveContainer width="100%" height={192}>
+              <ReAreaChart data={netWorthHistory}>
+                <defs>
+                  <linearGradient id="reportNwGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <XAxis
+                  dataKey="month"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }}
+                />
+                <Tooltip
+                  content={
+                    <ChartTooltip
+                      valueFormatter={(v) => `$${(v / 1_000_000).toFixed(2)}M`}
+                    />
+                  }
+                />
+                <Area
+                  type="monotone"
+                  dataKey="value"
+                  stroke="#3b82f6"
+                  strokeWidth={2}
+                  fill="url(#reportNwGrad)"
+                  animationBegin={0}
+                  animationDuration={800}
+                />
+              </ReAreaChart>
+            </ResponsiveContainer>
           </div>
 
           <div className="bg-surface rounded-3xl p-6 shadow-sm border border-white/6">
             <h3 className="font-bold text-text-primary mb-4">Allocation Breakdown</h3>
-            <DonutChart
-              data={allocationBreakdown}
-              index="category"
-              category="value"
-              colors={["blue", "emerald", "amber", "violet", "rose"]}
-              showAnimation={true}
-              variant="donut"
-              className="h-48"
-            />
+            <div className="h-48 relative">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={allocationBreakdown}
+                    dataKey="value"
+                    nameKey="category"
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={40}
+                    outerRadius={70}
+                    strokeWidth={0}
+                    animationBegin={0}
+                    animationDuration={800}
+                  >
+                    {allocationBreakdown.map((entry, i) => (
+                      <Cell key={i} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    content={
+                      <ChartTooltip
+                        valueFormatter={(v) => formatCurrency(v, "USD", true)}
+                      />
+                    }
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </div>
 

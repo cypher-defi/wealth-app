@@ -3,9 +3,16 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { AppShell } from "@/components/layout/AppShell";
-import { Icon } from "@/icons";
+import { Icon, formatCurrency } from "@/icons";
 import { useTotals, useAllocation } from "@/lib/store";
-import { DonutChart } from "@tremor/react";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import { ChartTooltip } from "@/components/charts/ChartTooltip";
 
 const defaultInsights = [
   {
@@ -145,16 +152,35 @@ export default function InsightsPage() {
             <h3 className="font-bold text-text-primary">Allocation Doctor</h3>
           </div>
 
-          <DonutChart
-            data={allocationBreakdown}
-            index="category"
-            category="value"
-            colors={["blue", "emerald", "amber", "violet", "rose"]}
-            showLabel={true}
-            showAnimation={true}
-            variant="donut"
-            className="h-52 mb-4"
-          />
+          <div className="h-52 mb-4 relative">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={allocationBreakdown}
+                  dataKey="value"
+                  nameKey="category"
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={48}
+                  outerRadius={80}
+                  strokeWidth={0}
+                  animationBegin={0}
+                  animationDuration={800}
+                >
+                  {allocationBreakdown.map((entry, i) => (
+                    <Cell key={i} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  content={
+                    <ChartTooltip
+                      valueFormatter={(v) => formatCurrency(v, "USD", true)}
+                    />
+                  }
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
 
           <div className="space-y-2">
             {allocationBreakdown.map((item) => {

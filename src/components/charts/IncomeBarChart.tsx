@@ -2,9 +2,16 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BarChart } from "@tremor/react";
+import {
+  BarChart as ReBarChart,
+  Bar,
+  XAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 import { Icon } from "@/icons";
 import { ImportIncomeModal } from "@/components/dashboard/ImportIncomeModal";
+import { ChartTooltip } from "./ChartTooltip";
 
 interface IncomeBarChartProps {
   data: { month: string; amount: number }[];
@@ -31,18 +38,31 @@ export function IncomeBarChart({ data }: IncomeBarChartProps) {
         </button>
       </div>
 
-      <BarChart
-        data={data}
-        index="month"
-        categories={["amount"]}
-        colors={["blue"]}
-        showLegend={false}
-        showAnimation={true}
-        showGridLines={false}
-        showYAxis={false}
-        className="h-44"
-        valueFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
-      />
+      <ResponsiveContainer width="100%" height={176}>
+        <ReBarChart data={data} barCategoryGap="20%">
+          <XAxis
+            dataKey="month"
+            axisLine={false}
+            tickLine={false}
+            tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }}
+          />
+          <Tooltip
+            content={
+              <ChartTooltip
+                valueFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
+              />
+            }
+            cursor={{ fill: "rgba(255,255,255,0.05)" }}
+          />
+          <Bar
+            dataKey="amount"
+            fill="#3b82f6"
+            radius={[4, 4, 0, 0]}
+            animationBegin={0}
+            animationDuration={800}
+          />
+        </ReBarChart>
+      </ResponsiveContainer>
 
       <AnimatePresence>
         {showImport && (

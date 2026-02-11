@@ -5,7 +5,16 @@ import { motion } from "framer-motion";
 import { AppShell } from "@/components/layout/AppShell";
 import { Icon } from "@/icons";
 import { useTotals, useAllocation } from "@/lib/store";
-import { BarChart } from "@tremor/react";
+import {
+  BarChart as ReBarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import { ChartTooltip } from "@/components/charts/ChartTooltip";
 
 const presetScenarios = [
   {
@@ -135,16 +144,47 @@ export default function ScenariosPage() {
       {/* Impact Chart */}
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-surface rounded-3xl p-8 shadow-sm border border-white/6">
         <h3 className="font-bold text-text-primary mb-6">Impact by Category</h3>
-        <BarChart
-          data={impactData}
-          index="category"
-          categories={["Current Value", "New Value"]}
-          colors={["blue", "emerald"]}
-          showLegend={true}
-          showAnimation={true}
-          className="h-64"
-          valueFormatter={(v) => `$${(v / 1_000).toFixed(0)}k`}
-        />
+        <ResponsiveContainer width="100%" height={256}>
+          <ReBarChart data={impactData} barCategoryGap="20%">
+            <XAxis
+              dataKey="category"
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }}
+            />
+            <YAxis
+              axisLine={false}
+              tickLine={false}
+              tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 11 }}
+              tickFormatter={(v) => `$${(v / 1_000).toFixed(0)}k`}
+            />
+            <Tooltip
+              content={
+                <ChartTooltip
+                  valueFormatter={(v) => `$${(v / 1_000).toFixed(0)}k`}
+                />
+              }
+              cursor={{ fill: "rgba(255,255,255,0.05)" }}
+            />
+            <Legend
+              wrapperStyle={{ color: "rgba(255,255,255,0.6)", fontSize: 12 }}
+            />
+            <Bar
+              dataKey="Current Value"
+              fill="#3b82f6"
+              radius={[4, 4, 0, 0]}
+              animationBegin={0}
+              animationDuration={800}
+            />
+            <Bar
+              dataKey="New Value"
+              fill="#22c55e"
+              radius={[4, 4, 0, 0]}
+              animationBegin={0}
+              animationDuration={800}
+            />
+          </ReBarChart>
+        </ResponsiveContainer>
       </motion.div>
 
       {/* Custom AI Scenario */}
